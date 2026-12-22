@@ -1,0 +1,15 @@
+---
+description: Cloudflare Worker and static public site conventions
+globs: src/**,public/**,wrangler.jsonc,migrations/**,scripts/set-phone.mjs
+alwaysApply: false
+---
+
+# Worker and static site
+
+- Runtime is one Cloudflare Worker: `src/index.js` plus static assets from `public/` via `wrangler.jsonc`.
+- Edit visible pages in `public/`. Keep `public/_headers` security headers unless the task is specifically about headers.
+- Worker API: `POST /api/contact` and `GET /api/leads`. Current `public/index.html` contacts Mariah by call, text, and email; do not assume a form exists unless the HTML has one.
+- Lead writes go to D1 before email when `DB` is bound. Turnstile runs only when `TURNSTILE_SECRET` is set. `/api/leads` stays 404 without `ADMIN_KEY`.
+- Change the public phone with `node scripts/set-phone.mjs <10digits>` only when asked. Do not deploy afterward.
+- Do not put secrets in `wrangler.jsonc` or source. Bindings and the D1 database id in config are identifiers, not credentials.
+- Python files under `scripts/` are optional local helpers, not the app runtime. Do not treat live-site Playwright sweeps as the default proof gate.
