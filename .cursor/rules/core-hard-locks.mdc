@@ -1,0 +1,14 @@
+---
+description: Core workflow and hard locks for Gibson Caretaker Services
+alwaysApply: true
+---
+
+# Core workflow and hard locks
+
+- Read `AGENTS.md` before changing this repo. Treat it as the command and Source of Truth map.
+- Work on a feature branch. Open a PR for review. Never push to `main` or `master`. Never merge a PR. Never deploy.
+- Never run Wrangler in any form: `wrangler`, `npx wrangler`, `npm run dev`, `npm run deploy`, `npm run db:init`, `wrangler d1`, `wrangler secret`.
+- Never commit or print secrets. Do not add `.dev.vars`, `.env`, tokens, or API keys.
+- Use only commands that exist in `package.json` or that `AGENTS.md` lists as verified. There is no `build` script and no `test` script.
+- Proof gate: `npm ci` must succeed; report commands and outcomes; if UI in `public/` changed, verify the affected pages.
+- If a WESTFALL or Jotter manuscript is present, never edit it.

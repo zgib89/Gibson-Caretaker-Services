@@ -1,0 +1,5 @@
+{
+  "name": "Gibson Caretaker Services",
+  "user": "ubuntu",
+  "install": "[ ! -d '/agent/repos/Gibson-Caretaker-Services' ] || cd '/agent/repos/Gibson-Caretaker-Services' || exit $?\nnpm ci"
+}
